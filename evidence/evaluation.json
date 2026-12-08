@@ -1,0 +1,478 @@
+{
+  "as_of": "2026-05-01T00:00:00Z",
+  "cases": [
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "prioritize",
+            1,
+            "VALID_BUYING_EVIDENCE",
+            [
+              "buying-desk:arc-request"
+            ]
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "ACCEPTED"
+        }
+      },
+      "case_id": "equal_fit",
+      "failure_classifications": [],
+      "input_sha256": "3f345a11adfa9ab370e0757100b25d05e38cfd024be43b3a2a526d2cb82cd009",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-303": [
+            "registry:fen-parent"
+          ],
+          "account:rf-304": [
+            "registry:fen-subsidiary"
+          ]
+        },
+        "signals": {
+          "buying-desk:misroute": "WRONG_ACCOUNT"
+        }
+      },
+      "case_id": "subsidiary_misattribution",
+      "failure_classifications": [],
+      "input_sha256": "3478381a9259de4d60c4ef3bb217a0781f047a9f6fb93cb9716d407251496784",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "STALE_SIGNAL"
+        }
+      },
+      "case_id": "stale_evidence",
+      "failure_classifications": [],
+      "input_sha256": "e0c31a3b4d49b00ae62b37d3383b383e831572bb2bd78c8cf6d16a9de0ed56a4",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "signals": {}
+      },
+      "case_id": "material_removal",
+      "failure_classifications": [],
+      "input_sha256": "96c6001831438845349f29b371362d9128c696ae25c78c0fcf194ff8958c85ed",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "unresolved:registry:fen-unanchored": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "unresolved:registry:fen-unanchored": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-303": [
+            "registry:fen-parent"
+          ],
+          "account:rf-304": [
+            "registry:fen-subsidiary"
+          ],
+          "unresolved:registry:fen-unanchored": [
+            "registry:fen-unanchored"
+          ]
+        },
+        "signals": {
+          "buying-desk:unanchored": "UNRESOLVED_ACCOUNT"
+        }
+      },
+      "case_id": "ambiguous_identity",
+      "failure_classifications": [],
+      "input_sha256": "c72afe4ec965fb0caf5cd08a64817542599be8331ac0395034f525ad8d9b8094",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "UNSUPPORTED_BUYING_INFERENCE"
+        }
+      },
+      "case_id": "unrelated_evidence",
+      "failure_classifications": [],
+      "input_sha256": "766f942a3bb73d7ba01bef37be64cb0c48c7d03fe3b34ed887d9fb8b8187e1cf",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "signals": {
+          "rumor:arc-request": "UNRELIABLE_SOURCE"
+        }
+      },
+      "case_id": "unreliable_evidence",
+      "failure_classifications": [],
+      "input_sha256": "cd26d7c33063a18b4abe8588119d60afb7ba7ee734fb7ea918261e2d1fdf4366",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "MALFORMED_SIGNAL"
+        }
+      },
+      "case_id": "malformed_signal",
+      "failure_classifications": [],
+      "input_sha256": "8ba07fb4082a06c512b9555a309c0efcf911a9c5c9a073160fc5441cbba07eb8",
+      "pass": true
+    },
+    {
+      "actual": {
+        "input_error": "INVALID_FIELD"
+      },
+      "case_id": "malformed_company",
+      "failure_classifications": [],
+      "input_sha256": "0d21e8dd7da1dda181ffd2cce391114ea14bd19c3b6f3688e18463eed9f9028e",
+      "pass": true
+    },
+    {
+      "actual": {
+        "baseline": {
+          "account:rf-303": [
+            "prioritize",
+            1,
+            "ICP_TOP_FIT",
+            []
+          ],
+          "account:rf-304": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-304": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "identity": {
+          "account:rf-303": [
+            "registry:fen-parent"
+          ],
+          "account:rf-304": [
+            "directory:contradiction",
+            "registry:fen-subsidiary"
+          ]
+        },
+        "signals": {}
+      },
+      "case_id": "conflicting_identity",
+      "failure_classifications": [],
+      "input_sha256": "2f35aa0cd8dbca04c710b152bf438f5fdc3a1e7ed3172c2745b053aa13639257",
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "policy": {
+    "freshness_days": 30,
+    "max_employees": 500,
+    "min_employees": 100,
+    "minimum_score": 2,
+    "policy_version": "1.0",
+    "reliable_sources": [
+      "buying-desk"
+    ],
+    "sectors": [
+      "industrial_services"
+    ]
+  },
+  "policy_sha256": "b10befc227f2df07c0d091d9d0079586a6ef69a5217fd3c48f98aad67ac24cc2",
+  "report_version": "1.0",
+  "run_id": "c44ee41f-6351-4730-989d-5aadba3a37c2",
+  "substantive_sha256": "360436faaac71153669a7fded1e7141d0ad7a00baf6f7cf142afed5cb1ed1b07",
+  "suite_sha256": "abb9ec613e6c91df7a5e3fde8f7ddbdea975913a80c780dea08dcf757feb5c4d",
+  "suite_version": "1.0",
+  "total": 10
+}

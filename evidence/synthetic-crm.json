@@ -1,0 +1,225 @@
+{
+  "run_id": "7043183d-ead1-4465-88b4-283f3860027a",
+  "substantive": {
+    "altered_field": "payload",
+    "altered_proposal": {
+      "code": "PROPOSAL_CHANGED",
+      "detail": "proposal differs from the immutable issued record",
+      "location": "fixture CRM",
+      "status": "BLOCKED"
+    },
+    "as_of": "2026-05-01T00:00:00Z",
+    "baseline": [
+      {
+        "account_id": "account:rf-101",
+        "approach": "baseline",
+        "identity_status": "resolved",
+        "outcome": "abstain",
+        "policy_version": "1.0",
+        "rank": null,
+        "reason": "ICP_TIE",
+        "rejected_evidence": [],
+        "review_required": false,
+        "schema_version": "1.0",
+        "score": {
+          "components": {
+            "employees": 1,
+            "sector": 1
+          },
+          "eligible": true,
+          "reasons": {
+            "employees": "MATCH",
+            "sector": "MATCH"
+          },
+          "total": 2
+        },
+        "supporting_evidence": [],
+        "uncertainty": [
+          "FIT_CANNOT_DISTINGUISH"
+        ]
+      },
+      {
+        "account_id": "account:rf-202",
+        "approach": "baseline",
+        "identity_status": "resolved",
+        "outcome": "abstain",
+        "policy_version": "1.0",
+        "rank": null,
+        "reason": "ICP_TIE",
+        "rejected_evidence": [],
+        "review_required": false,
+        "schema_version": "1.0",
+        "score": {
+          "components": {
+            "employees": 1,
+            "sector": 1
+          },
+          "eligible": true,
+          "reasons": {
+            "employees": "MATCH",
+            "sector": "MATCH"
+          },
+          "total": 2
+        },
+        "supporting_evidence": [],
+        "uncertainty": [
+          "FIT_CANNOT_DISTINGUISH"
+        ]
+      }
+    ],
+    "case_id": "equal_fit",
+    "evidence_aware": [
+      {
+        "account_id": "account:rf-101",
+        "approach": "evidence_aware",
+        "identity_status": "resolved",
+        "outcome": "prioritize",
+        "policy_version": "1.0",
+        "rank": 1,
+        "reason": "VALID_BUYING_EVIDENCE",
+        "rejected_evidence": [],
+        "review_required": false,
+        "schema_version": "1.0",
+        "score": {
+          "components": {
+            "employees": 1,
+            "sector": 1
+          },
+          "eligible": true,
+          "reasons": {
+            "employees": "MATCH",
+            "sector": "MATCH"
+          },
+          "total": 2
+        },
+        "supporting_evidence": [
+          {
+            "event_at": "2026-04-26T10:00:00Z",
+            "id": "buying-desk:arc-request",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "source": "buying-desk",
+            "source_id": "arc-request"
+          }
+        ],
+        "uncertainty": [
+          "FIXTURE_SOURCE_ASSERTION"
+        ]
+      },
+      {
+        "account_id": "account:rf-202",
+        "approach": "evidence_aware",
+        "identity_status": "resolved",
+        "outcome": "abstain",
+        "policy_version": "1.0",
+        "rank": null,
+        "reason": "NO_VALID_BUYING_EVIDENCE",
+        "rejected_evidence": [],
+        "review_required": false,
+        "schema_version": "1.0",
+        "score": {
+          "components": {
+            "employees": 1,
+            "sector": 1
+          },
+          "eligible": true,
+          "reasons": {
+            "employees": "MATCH",
+            "sector": "MATCH"
+          },
+          "total": 2
+        },
+        "supporting_evidence": [],
+        "uncertainty": [
+          "BUYING_EVIDENCE_MISSING"
+        ]
+      }
+    ],
+    "executed_as_of": "2026-05-01T00:10:00Z",
+    "expired_proposal": {
+      "code": "PROPOSAL_EXPIRED",
+      "detail": "execution at or after expiration is blocked",
+      "location": "fixture CRM",
+      "status": "BLOCKED"
+    },
+    "first_execution": {
+      "note_id": 1,
+      "status": "CREATED"
+    },
+    "note_count": 1,
+    "notes": [
+      {
+        "destination": "fixture-crm",
+        "executed_at": "2026-05-01T00:10:00Z",
+        "idempotency_key": "equal-fit-investigation",
+        "note_id": 1,
+        "operation": "create_investigation_note",
+        "payload": {
+          "account_id": "account:rf-101",
+          "evidence": [
+            {
+              "event_at": "2026-04-26T10:00:00Z",
+              "id": "buying-desk:arc-request",
+              "observed_at": "2026-04-27T12:30:00-05:00",
+              "record_sha256": "291db1b9d712998c4e67200cfb83e07d6f69f538d3c904045e9a433ce954b243",
+              "source": "buying-desk",
+              "source_id": "arc-request"
+            }
+          ],
+          "rationale": "Investigate an account with eligible fit and validated buying evidence."
+        },
+        "proposal_digest": "bf596a2e723823fc089d8d429250be76c007fa5287591be877091ff2f4048180",
+        "proposal_id": "bb0c5b32-4924-4af9-80a0-16efbb35f5c7"
+      }
+    ],
+    "notes_before_approval": 0,
+    "proposal": {
+      "account_id": "account:rf-101",
+      "created_at": "2026-05-01T00:00:00Z",
+      "destination": "fixture-crm",
+      "expires_at": "2026-05-01T02:00:00Z",
+      "idempotency_key": "equal-fit-investigation",
+      "input_sha256": "3f345a11adfa9ab370e0757100b25d05e38cfd024be43b3a2a526d2cb82cd009",
+      "operation": "create_investigation_note",
+      "payload": {
+        "account_id": "account:rf-101",
+        "evidence": [
+          {
+            "event_at": "2026-04-26T10:00:00Z",
+            "id": "buying-desk:arc-request",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "record_sha256": "291db1b9d712998c4e67200cfb83e07d6f69f538d3c904045e9a433ce954b243",
+            "source": "buying-desk",
+            "source_id": "arc-request"
+          }
+        ],
+        "rationale": "Investigate an account with eligible fit and validated buying evidence."
+      },
+      "policy_sha256": "b10befc227f2df07c0d091d9d0079586a6ef69a5217fd3c48f98aad67ac24cc2",
+      "proposal_id": "bb0c5b32-4924-4af9-80a0-16efbb35f5c7",
+      "proposal_sha256": "bf596a2e723823fc089d8d429250be76c007fa5287591be877091ff2f4048180",
+      "version": "1.0"
+    },
+    "reopened_store_replay": {
+      "note_id": 1,
+      "status": "REPLAYED"
+    },
+    "review": {
+      "approved_digest": "bf596a2e723823fc089d8d429250be76c007fa5287591be877091ff2f4048180",
+      "decided_at": "2026-05-01T00:05:00Z",
+      "outcome": "approved",
+      "proposal_id": "bb0c5b32-4924-4af9-80a0-16efbb35f5c7",
+      "reviewer": "fixture-revops-reviewer"
+    },
+    "same_store_replay": {
+      "note_id": 1,
+      "status": "REPLAYED"
+    },
+    "without_approval": {
+      "code": "APPROVAL_REQUIRED",
+      "detail": "no simulated approval is recorded",
+      "location": "fixture CRM",
+      "status": "BLOCKED"
+    }
+  },
+  "substantive_sha256": "4bd4292cb0ab8bf107c30ef440e0f42cc205075b425422e547dedac728f5d390"
+}

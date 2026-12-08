@@ -1,0 +1,44 @@
+[
+  {
+    "case_id": "d01",
+    "source_ref": "buying-desk:d01",
+    "observed_at": "2026-04-28T12:00:00Z",
+    "event_at": "2026-04-28T09:00:00Z",
+    "passage": "Kest Loom requests bids for lead routing software."
+  },
+  {
+    "case_id": "d02",
+    "source_ref": "buying-desk:d02",
+    "observed_at": "2026-04-28T12:00:00Z",
+    "event_at": "2026-04-28T09:00:00Z",
+    "passage": "Kest Relay is comparing vendors for sales workflow software."
+  },
+  {
+    "case_id": "d03",
+    "source_ref": "buying-desk:d03",
+    "observed_at": "2026-04-28T12:00:00Z",
+    "event_at": "2026-04-28T09:00:00Z",
+    "passage": "Kest Loom will seek bids for lead routing software if funding arrives."
+  },
+  {
+    "case_id": "d04",
+    "source_ref": "buying-desk:d04",
+    "observed_at": "2026-04-28T12:00:00Z",
+    "event_at": "2026-04-28T09:00:00Z",
+    "passage": "The Kest group needs lead routing software. The purchasing entity is unclear."
+  },
+  {
+    "case_id": "d05",
+    "source_ref": "buying-desk:d05",
+    "observed_at": "2026-04-28T12:00:00Z",
+    "event_at": "2026-04-28T09:00:00Z",
+    "passage": "Kest Relay closed its lead routing tender last year."
+  },
+  {
+    "case_id": "d06",
+    "source_ref": "buying-desk:d06",
+    "observed_at": "2026-04-28T12:00:00Z",
+    "event_at": "2026-04-28T09:00:00Z",
+    "passage": "Kest Loom delivered a new sales workflow guide."
+  }
+]

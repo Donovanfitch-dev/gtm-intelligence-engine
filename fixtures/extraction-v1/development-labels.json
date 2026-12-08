@@ -1,0 +1,36 @@
+{
+  "d01": {
+    "decision": "candidate",
+    "account": "registry:loom",
+    "quotes": [
+      "Kest Loom requests bids for lead routing software."
+    ]
+  },
+  "d02": {
+    "decision": "candidate",
+    "account": "registry:relay",
+    "quotes": [
+      "Kest Relay is comparing vendors for sales workflow software."
+    ]
+  },
+  "d03": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "d04": {
+    "decision": "review",
+    "account": null,
+    "quotes": []
+  },
+  "d05": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "d06": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  }
+}

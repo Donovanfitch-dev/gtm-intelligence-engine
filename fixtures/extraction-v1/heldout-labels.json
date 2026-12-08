@@ -1,0 +1,104 @@
+{
+  "h01": {
+    "decision": "candidate",
+    "account": "registry:relay",
+    "quotes": [
+      "Kest Relay requests bids for lead routing software."
+    ]
+  },
+  "h02": {
+    "decision": "candidate",
+    "account": "registry:loom",
+    "quotes": [
+      "Kest Loom is evaluating vendors for sales workflow software."
+    ]
+  },
+  "h03": {
+    "decision": "candidate",
+    "account": "registry:relay",
+    "quotes": [
+      "Kest Relay issued an RFP for lead routing software today."
+    ]
+  },
+  "h04": {
+    "decision": "candidate",
+    "account": "registry:loom",
+    "quotes": [
+      "Kest Loom has invited three suppliers to price a sales workflow replacement."
+    ]
+  },
+  "h05": {
+    "decision": "candidate",
+    "account": "registry:relay",
+    "quotes": [
+      "At Kest Relay, two finalists must demonstrate how they hand leads to reps before the selection panel votes tomorrow."
+    ]
+  },
+  "h06": {
+    "decision": "candidate",
+    "account": "registry:loom",
+    "quotes": [
+      "Kest Loom gave both bidders until Friday to show how incoming prospects reach the right seller."
+    ]
+  },
+  "h07": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h08": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h09": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h10": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h11": {
+    "decision": "review",
+    "account": null,
+    "quotes": []
+  },
+  "h12": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h13": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h14": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h15": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h16": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  },
+  "h17": {
+    "decision": "review",
+    "account": null,
+    "quotes": []
+  },
+  "h18": {
+    "decision": "abstain",
+    "account": null,
+    "quotes": []
+  }
+}

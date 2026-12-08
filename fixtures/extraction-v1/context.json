@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-05-01T00:00:00Z",
+  "companies": [
+    {
+      "source": "registry",
+      "source_id": "loom",
+      "name": "Kest Loom",
+      "registry_id": "kl-1",
+      "kind": "organization",
+      "observed_at": "2026-04-20T00:00:00Z",
+      "sector": "industrial_services",
+      "employees": 200
+    },
+    {
+      "source": "registry",
+      "source_id": "relay",
+      "name": "Kest Relay",
+      "registry_id": "kr-2",
+      "kind": "subsidiary",
+      "observed_at": "2026-04-20T00:00:00Z",
+      "sector": "industrial_services",
+      "employees": 200,
+      "parent_registry_id": "kl-1"
+    }
+  ]
+}

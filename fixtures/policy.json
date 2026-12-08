@@ -1,0 +1,13 @@
+{
+  "policy_version": "1.0",
+  "sectors": [
+    "industrial_services"
+  ],
+  "min_employees": 100,
+  "max_employees": 500,
+  "minimum_score": 2,
+  "freshness_days": 30,
+  "reliable_sources": [
+    "buying-desk"
+  ]
+}

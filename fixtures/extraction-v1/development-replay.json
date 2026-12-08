@@ -1,0 +1,56 @@
+{
+  "d01": {
+    "case_id": "d01",
+    "source_ref": "buying-desk:d01",
+    "decision": "candidate",
+    "reason": "supported",
+    "account": "registry:loom",
+    "quote": "Kest Loom requests bids for lead routing software.",
+    "signal_type": "procurement_request"
+  },
+  "d02": {
+    "case_id": "d02",
+    "source_ref": "buying-desk:d02",
+    "decision": "candidate",
+    "reason": "supported",
+    "account": "registry:relay",
+    "quote": "Kest Relay is comparing vendors for sales workflow software.",
+    "signal_type": "procurement_request"
+  },
+  "d03": {
+    "case_id": "d03",
+    "source_ref": "buying-desk:d03",
+    "decision": "abstain",
+    "reason": "ineligible",
+    "account": null,
+    "quote": null,
+    "signal_type": null
+  },
+  "d04": {
+    "case_id": "d04",
+    "source_ref": "buying-desk:d04",
+    "decision": "review",
+    "reason": "ambiguous",
+    "account": null,
+    "quote": null,
+    "signal_type": null
+  },
+  "d05": {
+    "case_id": "d05",
+    "source_ref": "buying-desk:d05",
+    "decision": "abstain",
+    "reason": "ineligible",
+    "account": null,
+    "quote": null,
+    "signal_type": null
+  },
+  "d06": {
+    "case_id": "d06",
+    "source_ref": "buying-desk:d06",
+    "decision": "abstain",
+    "reason": "insufficient",
+    "account": null,
+    "quote": null,
+    "signal_type": null
+  }
+}

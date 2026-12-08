@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "review",
+        "abstain"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "ambiguous",
+        "contradictory",
+        "ineligible",
+        "insufficient"
+      ]
+    },
+    "account": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quote": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "signal_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "procurement_request",
+        null
+      ]
+    }
+  },
+  "required": [
+    "case_id",
+    "source_ref",
+    "decision",
+    "reason",
+    "account",
+    "quote",
+    "signal_type"
+  ],
+  "additionalProperties": false
+}

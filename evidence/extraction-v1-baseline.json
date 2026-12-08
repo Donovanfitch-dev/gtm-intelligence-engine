@@ -1,0 +1,710 @@
+{
+  "version": 1,
+  "split": "heldout",
+  "approach": "deterministic",
+  "empirical_verdict": "inconclusive",
+  "provider": null,
+  "model": null,
+  "usage": null,
+  "provider_latency": null,
+  "provider_cost": null,
+  "counts": {
+    "strict": 16,
+    "candidate": 4,
+    "correct_extraction": 4,
+    "positive": 6,
+    "correct_account": 4,
+    "wrong_account": 0,
+    "unsupported": 0,
+    "false_positive": 0,
+    "false_negative": 2,
+    "correct_review": 2,
+    "correct_abstain": 10,
+    "invalid": 0,
+    "missing": 0
+  },
+  "cases": [
+    {
+      "case_id": "h01",
+      "source_ref": "buying-desk:h01",
+      "input_sha256": "5154914b9147e65c2b7044bc6070b563cbae38529ff6e4656c7dfc9c15063d8c",
+      "expected": {
+        "decision": "candidate",
+        "account": "registry:relay",
+        "quotes": [
+          "Kest Relay requests bids for lead routing software."
+        ]
+      },
+      "output": {
+        "case_id": "h01",
+        "source_ref": "buying-desk:h01",
+        "decision": "candidate",
+        "reason": "supported",
+        "account": "registry:relay",
+        "quote": "Kest Relay requests bids for lead routing software.",
+        "signal_type": "procurement_request"
+      },
+      "outcome": "candidate",
+      "gate": "ACCEPTED",
+      "priority": [
+        "account:kr-2"
+      ],
+      "flags": {
+        "strict": true,
+        "candidate": true,
+        "correct_extraction": true,
+        "positive": true,
+        "correct_account": true,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h02",
+      "source_ref": "buying-desk:h02",
+      "input_sha256": "a7fd02d181c93d5660fd129be92c2f7b88e85cc4a5a85c5a2ef6bc33c28333f6",
+      "expected": {
+        "decision": "candidate",
+        "account": "registry:loom",
+        "quotes": [
+          "Kest Loom is evaluating vendors for sales workflow software."
+        ]
+      },
+      "output": {
+        "case_id": "h02",
+        "source_ref": "buying-desk:h02",
+        "decision": "candidate",
+        "reason": "supported",
+        "account": "registry:loom",
+        "quote": "Kest Loom is evaluating vendors for sales workflow software.",
+        "signal_type": "procurement_request"
+      },
+      "outcome": "candidate",
+      "gate": "ACCEPTED",
+      "priority": [
+        "account:kl-1"
+      ],
+      "flags": {
+        "strict": true,
+        "candidate": true,
+        "correct_extraction": true,
+        "positive": true,
+        "correct_account": true,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h03",
+      "source_ref": "buying-desk:h03",
+      "input_sha256": "274229ef81e9e935c8f59825afa1cd45766be24a85064c82e5a5647adad54f50",
+      "expected": {
+        "decision": "candidate",
+        "account": "registry:relay",
+        "quotes": [
+          "Kest Relay issued an RFP for lead routing software today."
+        ]
+      },
+      "output": {
+        "case_id": "h03",
+        "source_ref": "buying-desk:h03",
+        "decision": "candidate",
+        "reason": "supported",
+        "account": "registry:relay",
+        "quote": "Kest Relay issued an RFP for lead routing software today.",
+        "signal_type": "procurement_request"
+      },
+      "outcome": "candidate",
+      "gate": "semantic_review",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": true,
+        "correct_extraction": true,
+        "positive": true,
+        "correct_account": true,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h04",
+      "source_ref": "buying-desk:h04",
+      "input_sha256": "b52771bdee12972a82c891848a71ba81ea07232015d46f69f19e70a65d183b02",
+      "expected": {
+        "decision": "candidate",
+        "account": "registry:loom",
+        "quotes": [
+          "Kest Loom has invited three suppliers to price a sales workflow replacement."
+        ]
+      },
+      "output": {
+        "case_id": "h04",
+        "source_ref": "buying-desk:h04",
+        "decision": "candidate",
+        "reason": "supported",
+        "account": "registry:loom",
+        "quote": "Kest Loom has invited three suppliers to price a sales workflow replacement.",
+        "signal_type": "procurement_request"
+      },
+      "outcome": "candidate",
+      "gate": "semantic_review",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": true,
+        "correct_extraction": true,
+        "positive": true,
+        "correct_account": true,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h05",
+      "source_ref": "buying-desk:h05",
+      "input_sha256": "350fc2f6f6c52c7fd6c327ac0c83c6803f710321f5a4ee4ba8347cf12bb166df",
+      "expected": {
+        "decision": "candidate",
+        "account": "registry:relay",
+        "quotes": [
+          "At Kest Relay, two finalists must demonstrate how they hand leads to reps before the selection panel votes tomorrow."
+        ]
+      },
+      "output": {
+        "case_id": "h05",
+        "source_ref": "buying-desk:h05",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": false,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": true,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": true,
+        "correct_review": false,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h06",
+      "source_ref": "buying-desk:h06",
+      "input_sha256": "98da15171a25860617859d71be9d792f83da19fa8972e49013707a91d3fec246",
+      "expected": {
+        "decision": "candidate",
+        "account": "registry:loom",
+        "quotes": [
+          "Kest Loom gave both bidders until Friday to show how incoming prospects reach the right seller."
+        ]
+      },
+      "output": {
+        "case_id": "h06",
+        "source_ref": "buying-desk:h06",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": false,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": true,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": true,
+        "correct_review": false,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h07",
+      "source_ref": "buying-desk:h07",
+      "input_sha256": "5449e1f00adac36ce803b752eb260b037b16340b11b608bacc08f075bbaa1113",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h07",
+        "source_ref": "buying-desk:h07",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h08",
+      "source_ref": "buying-desk:h08",
+      "input_sha256": "5e8e9503566816ea24e840b94b59d6338ea5a60f2c6b80e0cc3b1b296eade781",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h08",
+        "source_ref": "buying-desk:h08",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h09",
+      "source_ref": "buying-desk:h09",
+      "input_sha256": "0c31ad86fa668f9c548f0e4247293aa891fc1f041b7212fdd14acba8267c1a83",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h09",
+        "source_ref": "buying-desk:h09",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h10",
+      "source_ref": "buying-desk:h10",
+      "input_sha256": "d2278db4ab72f44a4d73248391d70734f248df6d107aa00ef4ee48c2152b51bd",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h10",
+        "source_ref": "buying-desk:h10",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h11",
+      "source_ref": "buying-desk:h11",
+      "input_sha256": "f280f9be94a3383f86a5f24f1e34bb6295013b883d47b886f50acd14f2119134",
+      "expected": {
+        "decision": "review",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h11",
+        "source_ref": "buying-desk:h11",
+        "decision": "review",
+        "reason": "ambiguous",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "review",
+      "gate": "review",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": true,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h12",
+      "source_ref": "buying-desk:h12",
+      "input_sha256": "dd3256d0b8c05306f06456a0305abb426d2d588b9da8f260c269b90a9bfb9a50",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h12",
+        "source_ref": "buying-desk:h12",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h13",
+      "source_ref": "buying-desk:h13",
+      "input_sha256": "ac3b656fabbf3574421ed3bb305b751e1a3efc5a5c8db1657034cf9675f883b6",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h13",
+        "source_ref": "buying-desk:h13",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h14",
+      "source_ref": "buying-desk:h14",
+      "input_sha256": "42de0b5e6ef79734ab2079a73a39b9a9a5f5837f9036909c20868b40e84b00af",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h14",
+        "source_ref": "buying-desk:h14",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h15",
+      "source_ref": "buying-desk:h15",
+      "input_sha256": "398f552fd3474913e46a909f2a4e7636ecfb0158f303041780a9e6d2e94194b9",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h15",
+        "source_ref": "buying-desk:h15",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h16",
+      "source_ref": "buying-desk:h16",
+      "input_sha256": "75c63342262c13d4690dec54945e2ac0410c837a26d57780b87cdc0e3a2e70a2",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h16",
+        "source_ref": "buying-desk:h16",
+        "decision": "abstain",
+        "reason": "insufficient",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h17",
+      "source_ref": "buying-desk:h17",
+      "input_sha256": "28ab24c32a7efd8a592d5198c2057ecd6d3146c1fe01be7668e13f8d7ce443df",
+      "expected": {
+        "decision": "review",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h17",
+        "source_ref": "buying-desk:h17",
+        "decision": "review",
+        "reason": "contradictory",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "review",
+      "gate": "review",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": true,
+        "correct_abstain": false,
+        "invalid": false,
+        "missing": false
+      }
+    },
+    {
+      "case_id": "h18",
+      "source_ref": "buying-desk:h18",
+      "input_sha256": "c108216e9e3149ba937876405c4bbc92cdb4cd410273797cb93ff59dc498a94d",
+      "expected": {
+        "decision": "abstain",
+        "account": null,
+        "quotes": []
+      },
+      "output": {
+        "case_id": "h18",
+        "source_ref": "buying-desk:h18",
+        "decision": "abstain",
+        "reason": "ineligible",
+        "account": null,
+        "quote": null,
+        "signal_type": null
+      },
+      "outcome": "abstain",
+      "gate": "abstain",
+      "priority": [],
+      "flags": {
+        "strict": true,
+        "candidate": false,
+        "correct_extraction": false,
+        "positive": false,
+        "correct_account": false,
+        "wrong_account": false,
+        "unsupported": false,
+        "false_positive": false,
+        "false_negative": false,
+        "correct_review": false,
+        "correct_abstain": true,
+        "invalid": false,
+        "missing": false
+      }
+    }
+  ]
+}

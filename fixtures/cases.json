@@ -1,0 +1,830 @@
+{
+  "suite_version": "1.0",
+  "as_of": "2026-05-01T00:00:00Z",
+  "cases": [
+    {
+      "id": "equal_fit",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "arc",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "  Arc   Fern Works  ",
+            "registry_id": " RF-101 ",
+            "domain": " ARC-FERN.TEST ",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "directory",
+            "source_id": "arc-mirror",
+            "observed_at": "2026-04-26T09:15:00+02:00",
+            "name": "Arc Fern Works",
+            "registry_id": "rf-101",
+            "domain": "arc-fern.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "arc-field",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Arc Fern Fieldworks",
+            "registry_id": "rf-202",
+            "domain": "arc-field.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          }
+        ],
+        "signals": [
+          {
+            "source": "buying-desk",
+            "source_id": "arc-request",
+            "subject": "directory:arc-mirror",
+            "claimed_account": "registry:arc",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "event_at": "2026-04-26T10:00:00Z",
+            "type": "procurement_request",
+            "status": "open",
+            "category": "revenue_workflow"
+          }
+        ]
+      },
+      "expected": {
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "prioritize",
+            1,
+            "VALID_BUYING_EVIDENCE",
+            [
+              "buying-desk:arc-request"
+            ]
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "ACCEPTED"
+        }
+      }
+    },
+    {
+      "id": "subsidiary_misattribution",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "fen-parent",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works",
+            "registry_id": "rf-303",
+            "domain": "fen-parent.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "fen-subsidiary",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works Advisory",
+            "registry_id": "rf-304",
+            "domain": "fen-subsidiary.test",
+            "kind": "subsidiary",
+            "sector": "industrial_services",
+            "employees": 240,
+            "parent_registry_id": "rf-303"
+          }
+        ],
+        "signals": [
+          {
+            "source": "buying-desk",
+            "source_id": "misroute",
+            "subject": "registry:fen-subsidiary",
+            "claimed_account": "registry:fen-parent",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "event_at": "2026-04-26T10:00:00Z",
+            "type": "procurement_request",
+            "status": "open",
+            "category": "revenue_workflow"
+          }
+        ]
+      },
+      "expected": {
+        "identity": {
+          "account:rf-303": [
+            "registry:fen-parent"
+          ],
+          "account:rf-304": [
+            "registry:fen-subsidiary"
+          ]
+        },
+        "baseline": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "signals": {
+          "buying-desk:misroute": "WRONG_ACCOUNT"
+        }
+      }
+    },
+    {
+      "id": "stale_evidence",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "arc",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "  Arc   Fern Works  ",
+            "registry_id": " RF-101 ",
+            "domain": " ARC-FERN.TEST ",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "directory",
+            "source_id": "arc-mirror",
+            "observed_at": "2026-04-26T09:15:00+02:00",
+            "name": "Arc Fern Works",
+            "registry_id": "rf-101",
+            "domain": "arc-fern.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "arc-field",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Arc Fern Fieldworks",
+            "registry_id": "rf-202",
+            "domain": "arc-field.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          }
+        ],
+        "signals": [
+          {
+            "source": "buying-desk",
+            "source_id": "arc-request",
+            "subject": "directory:arc-mirror",
+            "claimed_account": "registry:arc",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "event_at": "2026-03-31T23:59:59Z",
+            "type": "procurement_request",
+            "status": "open",
+            "category": "revenue_workflow"
+          }
+        ]
+      },
+      "expected": {
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "STALE_SIGNAL"
+        }
+      }
+    },
+    {
+      "id": "material_removal",
+      "derive": {
+        "case_id": "equal_fit",
+        "remove_signal": "buying-desk:arc-request"
+      },
+      "expected": {
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "signals": {}
+      }
+    },
+    {
+      "id": "ambiguous_identity",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "fen-parent",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works",
+            "registry_id": "rf-303",
+            "domain": "fen-parent.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "fen-subsidiary",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works Advisory",
+            "registry_id": "rf-304",
+            "domain": "fen-subsidiary.test",
+            "kind": "subsidiary",
+            "sector": "industrial_services",
+            "employees": 240,
+            "parent_registry_id": "rf-303"
+          },
+          {
+            "source": "registry",
+            "source_id": "fen-unanchored",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works Advisory",
+            "registry_id": null,
+            "domain": null,
+            "kind": "subsidiary",
+            "sector": "industrial_services",
+            "employees": 240,
+            "parent_registry_id": "rf-303"
+          }
+        ],
+        "signals": [
+          {
+            "source": "buying-desk",
+            "source_id": "unanchored",
+            "subject": "registry:fen-unanchored",
+            "claimed_account": "registry:fen-unanchored",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "event_at": "2026-04-26T10:00:00Z",
+            "type": "procurement_request",
+            "status": "open",
+            "category": "revenue_workflow"
+          }
+        ]
+      },
+      "expected": {
+        "identity": {
+          "account:rf-303": [
+            "registry:fen-parent"
+          ],
+          "account:rf-304": [
+            "registry:fen-subsidiary"
+          ],
+          "unresolved:registry:fen-unanchored": [
+            "registry:fen-unanchored"
+          ]
+        },
+        "baseline": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "unresolved:registry:fen-unanchored": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-304": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "unresolved:registry:fen-unanchored": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "signals": {
+          "buying-desk:unanchored": "UNRESOLVED_ACCOUNT"
+        }
+      }
+    },
+    {
+      "id": "unrelated_evidence",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "arc",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "  Arc   Fern Works  ",
+            "registry_id": " RF-101 ",
+            "domain": " ARC-FERN.TEST ",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "directory",
+            "source_id": "arc-mirror",
+            "observed_at": "2026-04-26T09:15:00+02:00",
+            "name": "Arc Fern Works",
+            "registry_id": "rf-101",
+            "domain": "arc-fern.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "arc-field",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Arc Fern Fieldworks",
+            "registry_id": "rf-202",
+            "domain": "arc-field.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          }
+        ],
+        "signals": [
+          {
+            "source": "buying-desk",
+            "source_id": "arc-request",
+            "subject": "directory:arc-mirror",
+            "claimed_account": "registry:arc",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "event_at": "2026-04-26T10:00:00Z",
+            "type": "office_opening",
+            "status": "open",
+            "category": "revenue_workflow"
+          }
+        ]
+      },
+      "expected": {
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "UNSUPPORTED_BUYING_INFERENCE"
+        }
+      }
+    },
+    {
+      "id": "unreliable_evidence",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "arc",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "  Arc   Fern Works  ",
+            "registry_id": " RF-101 ",
+            "domain": " ARC-FERN.TEST ",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "directory",
+            "source_id": "arc-mirror",
+            "observed_at": "2026-04-26T09:15:00+02:00",
+            "name": "Arc Fern Works",
+            "registry_id": "rf-101",
+            "domain": "arc-fern.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "arc-field",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Arc Fern Fieldworks",
+            "registry_id": "rf-202",
+            "domain": "arc-field.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          }
+        ],
+        "signals": [
+          {
+            "source": "rumor",
+            "source_id": "arc-request",
+            "subject": "directory:arc-mirror",
+            "claimed_account": "registry:arc",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "event_at": "2026-04-26T10:00:00Z",
+            "type": "procurement_request",
+            "status": "open",
+            "category": "revenue_workflow"
+          }
+        ]
+      },
+      "expected": {
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "signals": {
+          "rumor:arc-request": "UNRELIABLE_SOURCE"
+        }
+      }
+    },
+    {
+      "id": "malformed_signal",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "arc",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "  Arc   Fern Works  ",
+            "registry_id": " RF-101 ",
+            "domain": " ARC-FERN.TEST ",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "directory",
+            "source_id": "arc-mirror",
+            "observed_at": "2026-04-26T09:15:00+02:00",
+            "name": "Arc Fern Works",
+            "registry_id": "rf-101",
+            "domain": "arc-fern.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "arc-field",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Arc Fern Fieldworks",
+            "registry_id": "rf-202",
+            "domain": "arc-field.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          }
+        ],
+        "signals": [
+          {
+            "source": "buying-desk",
+            "source_id": "arc-request",
+            "subject": "directory:arc-mirror",
+            "claimed_account": "registry:arc",
+            "observed_at": "2026-04-27T12:30:00-05:00",
+            "event_at": "yesterday",
+            "type": "procurement_request",
+            "status": "open",
+            "category": "revenue_workflow"
+          }
+        ]
+      },
+      "expected": {
+        "identity": {
+          "account:rf-101": [
+            "directory:arc-mirror",
+            "registry:arc"
+          ],
+          "account:rf-202": [
+            "registry:arc-field"
+          ]
+        },
+        "baseline": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "ICP_TIE",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-101": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-202": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ]
+        },
+        "signals": {
+          "buying-desk:arc-request": "MALFORMED_SIGNAL"
+        }
+      }
+    },
+    {
+      "id": "malformed_company",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "arc",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "  Arc   Fern Works  ",
+            "registry_id": " RF-101 ",
+            "domain": " ARC-FERN.TEST ",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": true
+          }
+        ],
+        "signals": []
+      },
+      "expected": {
+        "input_error": "INVALID_FIELD"
+      }
+    },
+    {
+      "id": "conflicting_identity",
+      "input": {
+        "companies": [
+          {
+            "source": "registry",
+            "source_id": "fen-parent",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works",
+            "registry_id": "rf-303",
+            "domain": "fen-parent.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240
+          },
+          {
+            "source": "registry",
+            "source_id": "fen-subsidiary",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works Advisory",
+            "registry_id": "rf-304",
+            "domain": "fen-subsidiary.test",
+            "kind": "subsidiary",
+            "sector": "industrial_services",
+            "employees": 240,
+            "parent_registry_id": "rf-303"
+          },
+          {
+            "source": "directory",
+            "source_id": "contradiction",
+            "observed_at": "2026-04-25T14:00:00Z",
+            "name": "Fen Kestrel Works Advisory",
+            "registry_id": "rf-304",
+            "domain": "fen-subsidiary.test",
+            "kind": "organization",
+            "sector": "industrial_services",
+            "employees": 240,
+            "parent_registry_id": null
+          }
+        ],
+        "signals": []
+      },
+      "expected": {
+        "identity": {
+          "account:rf-303": [
+            "registry:fen-parent"
+          ],
+          "account:rf-304": [
+            "directory:contradiction",
+            "registry:fen-subsidiary"
+          ]
+        },
+        "baseline": {
+          "account:rf-303": [
+            "prioritize",
+            1,
+            "ICP_TOP_FIT",
+            []
+          ],
+          "account:rf-304": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "evidence_aware": {
+          "account:rf-303": [
+            "abstain",
+            null,
+            "NO_VALID_BUYING_EVIDENCE",
+            []
+          ],
+          "account:rf-304": [
+            "human_review",
+            null,
+            "IDENTITY_REVIEW_REQUIRED",
+            []
+          ]
+        },
+        "signals": {}
+      }
+    }
+  ]
+}
